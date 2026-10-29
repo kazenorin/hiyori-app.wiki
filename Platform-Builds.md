@@ -18,7 +18,7 @@ npx tauri android build --debug --target aarch64
 
 ### Signed release APK
 
-The release keystore and Gradle signing config are already set up. Ensure `src-tauri/gen/android/key.properties` points to your keystore, then:
+The Gradle release signing configuration reads `src-tauri/gen/android/key.properties` when present. Supply your own keystore and the `storeFile`, `storePassword`, `keyAlias`, and `keyPassword` properties; do not assume a fresh checkout includes signing credentials or commit them to Git. Then:
 
 ```bash
 npx tauri android build --target aarch64

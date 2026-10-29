@@ -1,7 +1,9 @@
 # Hiyori Wiki
 
-Hiyori (日和) is an AI-powered interactive storytelling app built with Tauri v2 and SvelteKit 5.
+Hiyori (日和) is an AI-powered interactive storytelling app built with Tauri v2, Svelte 5, and SvelteKit 3.
 Create intricate stories through an AI-guided world builder, then play through branching narratives with real-time game state tracking, robust memory, and customizable AI pipelines.
+
+These guides reflect [`main` at `ff4de65`](https://github.com/kazenorin/hiyori-app/commit/ff4de65d032b8938e5946d90ee5e5c3254d6eef1) (version 1.9.0).
 
 For installation options and the feature overview, see the [project README](https://github.com/kazenorin/hiyori-app#readme).
 

@@ -1,9 +1,9 @@
 # Memory System
 
-An advanced feature disabled by default (unavailable in the web app due to browser SQLite limitations).
+An advanced feature disabled by default and supported only in the desktop app (not in the web or Android app).
 
 - Requires both a **Memory provider** and an **Embedding provider**.
-- Memory extraction runs automatically after narrative generation.
+- When enabled, memory extraction runs in the concurrent **Summarizer → Character Profile Compressor → Memory** chain using the previous narrative. It does not wait for the current turn's narrative to finish before the chain starts.
 - Use the **Memory Manager** page to search past context by character, location, or both.
 
 ## Implementation constraints

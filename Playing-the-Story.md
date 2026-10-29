@@ -4,6 +4,8 @@
 
 Send a message → AI generates narrative → you choose a decision (or enter your own) → repeat.
 
+If generation is interrupted and a valid saved run is available, use **Continue Generation** to reuse completed phase outputs and rerun unfinished phases, or **Discard Generation** to remove the saved run. Recovery is phase-based, not a continuation from the exact last streamed token.
+
 - **Concluding Acts:** When an act ends (via the `end-act` tool or player choice), choosing "Continue to Next Act" creates a new act line. Choosing "End the story here" writes a concluding Epilogue with a selectable ending type (good, bad, bittersweet, or alternative).
 
   ![Act conclusion options showing Continue and End](images/concluding-act.png)
@@ -21,7 +23,7 @@ Forking lets you explore "what if" scenarios. Click **Fork** on any assistant me
 
 ## 3. Plot Planner & Act Plots
 
-Enable the Plot Planner in **Settings → Pipeline Roles** to shape narrative direction before the Writer runs.
+Enable the Plot Planner in **Settings → Pipeline Roles** to shape future narrative direction. Initial act-plot preparation supplies the Writer's outline; during turn processing, the Plot Planner runs after Writer → Reviewer → Editor, concurrently with the Game Master, to prepare subsequent direction. The Editor is skipped when the Reviewer accepts the Writer's output as-is.
 
 - **Event-based mode (Recommended):** Structures the story through narrative phases (introduction → rising action → climax → falling action → resolution). The Writer uses the `advance-phase` tool to progress through phases based on milestone gating (narrative completion score, player divergence score, goal completion). Runs at a configurable reevaluation frequency (default every 10 scenes).
 - **Guidance-based mode:** Runs every turn with strong, Bethesda-style directional guidance.

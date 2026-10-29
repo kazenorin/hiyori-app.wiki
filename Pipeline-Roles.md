@@ -4,10 +4,10 @@
 
 ![Provider roles configuration panel](images/provider-roles.png)
 
-All pipeline roles default to your **Main Provider**. To optimize speed and cost, assign smaller/faster models to minor roles in **Settings → Pipeline Roles**. Each role is an independent agent that does not share much context with the others, and you can mix providers and models freely across roles.
+All pipeline roles default to your **Main Provider**. To optimize speed and cost, assign smaller/faster models to minor roles in **Settings → Pipeline Roles**. You can mix providers and models across roles. The main narrative phases share an ordered context prefix containing available world content, story so far, act plot, frozen summaries, raw scenes, upcoming scene plot, and character profiles, followed by phase-specific outputs and instructions.
 
 - Enable the **Reviewer** to unlock the **Editor** role. Choose between **detailed** (thorough analysis) and **quick** (fast pass/fail) review modes.
-- You must assign a **Minor Task Agent** to enable phrase extraction and template fitting.
+- The **Minor Task Agent** defaults to Main; a separate assignment is optional. Phrase extraction requires **Important Phrase Highlighting** to be enabled and a valid resolved Minor Task Agent provider. Template fitting also uses the resolved Minor Task Agent provider.
 
 ## Role Recommendations
 
@@ -26,7 +26,15 @@ Using open weight/open source frontier models (e.g. DeepSeek V4 Pro, GLM-5, Kimi
 | **Game Master** | Same as Main Provider. Primarily generates decisions that drive the plot — weaker models work if decision quality isn't critical | Needed |
 | **Summarizer** | Same as Main Provider, or a stronger frontier model with reasoning disabled — better summarization means higher-quality context for other agents | Needed |
 
-> **KV-cache note:** Roles marked "Needed" benefit significantly from prompt-caching. Using the same provider and model for these roles allows the cache to persist across turns. Conversely, the Minor Task Agent's context shifts every call, so prompt-caching offers no advantage — a different provider can be used without penalty.
+> **KV-cache note:** "Needed" indicates roles where prompt caching is especially useful, not a requirement to run the app. Using the same provider and model can improve reuse, but cache hits depend on the provider's rules and the matching request prefix; they are not guaranteed across roles or turns. Minor Task Agent requests are smaller and task-specific, so prioritize speed and cost there.
+
+### Frozen summaries and recent scenes
+
+The **summarization-point interval** defaults to **8 scenes**; `0` disables frozen-summary substitution and keeps scene history raw. The pipeline holds a summary snapshot stable within each interval and appends newer scenes as raw context to reduce prompt-prefix churn.
+
+With the default interval, runs for scenes **1–15** retain raw history; runs **16–23** use the snapshot covering scenes **1–8**, and runs **24–31** use the snapshot covering scenes **1–16**. The snapshot stays one interval below the current boundary because the async summarizer persists each scene's summary on the following scene's message. If the required snapshot is missing, the pipeline retains raw history instead of dropping scenes.
+
+See the [shared context builder](https://github.com/kazenorin/hiyori-app/blob/main/src/lib/ai/pipeline/message-builder.ts) and [summarization-point resolver](https://github.com/kazenorin/hiyori-app/blob/main/src/lib/ai/pipeline/summarization-point.ts).
 
 ![Pipeline roles with detailed assignments](images/pipeline-roles.png)
 

@@ -7,10 +7,10 @@
 Nothing works without an AI provider.
 
 1. Go to **Settings → AI Providers** and click **+ Add Provider**.
-2. Choose a provider type: **OpenAI Compatible**, **OpenAI**, or **Ollama**.
-3. Fill in the **Base URL** and **Model** (use the **Fetch Models** button to auto-populate if supported).
-4. Select the correct **API type**: `chat-completions` for most providers, `responses` only for OpenAI's `responses` API.
-5. Optionally configure a **CORS bypass** (WISP proxy or libcurl) for web app usage.
+2. Choose a provider type: **OpenAI Compatible**, **OpenAI**, **OpenRouter**, or **Ollama**.
+3. Fill in the **Base URL**, **Model**, and any required **API key** (use the **Fetch Models** button to auto-populate models if supported).
+4. For the **OpenAI** provider type, select `chat-completions` or `responses` to match the endpoint. OpenAI Compatible, OpenRouter, and Ollama use their chat integrations rather than this API-type switch.
+5. If needed for web app usage, enable **CORS bypass** and provide a **WISP proxy URL**; the bypass uses libcurl through that proxy.
 
 > **Ollama (Local) Users:** Set `OLLAMA_ORIGINS=*` on your Ollama server to allow browser CORS requests.
 
@@ -18,7 +18,7 @@ Nothing works without an AI provider.
 
 Since some API providers do not support CORS, API requests from the web app directly to those providers will fail.
 
-- **Per-Provider CORS Bypass:** Each provider can be individually configured with a WISP proxy URL or the built-in libcurl-based CORS bypass.
+- **Per-Provider CORS Bypass:** Provider settings expose a bypass toggle and WISP proxy URL. In the web app, both are needed to route requests through libcurl and WISP; libcurl is not a separate proxy-free option. Native Tauri builds use the native HTTP client instead.
 - **WISP Protocol:** This app supports the [WISP-protocol proxy](https://github.com/MercuryWorkshop/wisp-protocol). You can easily proxy web app requests by setting up a local server using [wisp-server-python](https://github.com/MercuryWorkshop/wisp-server-python).
 - **Advanced Usage (Cost & Token Management):** For power users managing multiple APIs, consider routing your Hiyori requests through an intermediate gateway. Deploying a self-contained Docker Compose stack running LiteLLM on a local NAS is an excellent strategy to bypass CORS restrictions, unify your endpoints, and monitor your overall token usage without relying on a host-machine database.
 
