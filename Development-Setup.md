@@ -97,9 +97,9 @@ For a subpath deployment, set `BASE_PATH` when building. The GitHub Pages workfl
 
 ### Configuration and checks
 
-- `sveltekit.config.ts` exports the SvelteKit configuration, passed to `sveltekit(kitConfig)` in `vite.config.ts`. It replaces `svelte.config.js`, uses the static adapter with an `index.html` fallback, and explicitly retains the `$lib` alias.
-- `vite.config.ts` configures Tailwind, SvelteKit, and `vite-plugin-pwa`. The old `@vite-pwa/sveltekit` wrapper is no longer used.
-- `tsconfig.json` extends `$app/tsconfig`, the SvelteKit 3 generated configuration.
+- `sveltekit.config.ts` exports the SvelteKit configuration, passed to `withPwa(kitConfig, …)` in `vite.config.ts`. It replaces `svelte.config.js` and uses the static adapter with a `200.html` fallback.
+- `vite.config.ts` configures Tailwind, SvelteKit, and `@vite-pwa/sveltekit`. The manifest link is added manually in `src/app.html` because SvelteKit 3 does not run Vite's `transformIndexHtml` hook.
+- `tsconfig.json` extends `$app/tsconfig`, the SvelteKit 3 generated configuration. The `#lib/*` subpath import maps to `src/lib/*` via `package.json`.
 - `npm install` runs the WASM-copy postinstall script. `npm run build` first updates the bundled config-asset manifest via `prebuild`; review any generated manifest changes before committing.
 
 ```bash
